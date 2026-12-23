@@ -1,0 +1,48 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               github 1.0
+PortGroup               php 1.1
+
+name                    php-gRPC
+categories-append       net devel
+maintainers             {ryandesign @ryandesign} {mathiesen.info:macintosh @BjarneDMat} openmaintainer
+license                 Apache-2.0
+
+php.branches            7.0 7.1 7.2 7.3 7.4 8.0 8.1 8.2 8.3 8.4 8.5 8.6
+php.pecl                yes
+
+if {[vercmp ${php.branch} >= 8.2]} {
+    version             1.86.1
+    revision            0
+    checksums           rmd160  3936462c2f14b690aaf8ee768acd4bc7dd7f5c28 \
+                        sha256  53f6c04acb54089b625086158cf388fd38320623c0aa131768e8668f6d2d063f \
+                        size    7414737
+} elseif {[vercmp ${php.branch} >= 7.1]} {
+    version             1.82.0
+    revision            0
+    checksums           rmd160  9fcef26229521eaed62f76de7593fa85ee89c20e \
+                        sha256  bbcb83e229b565feac351bd88bd80091c4ef613357122fccf8a9930cd988d6ca \
+                        size    7090014
+} elseif {[vercmp ${php.branch} >= 7.0]} {
+    version             1.74.0
+    revision            0
+    checksums           rmd160  3d628a491790807a5b0cd5970df8d005418df882 \
+                        sha256  972ce8a989f2c15a951444950c1febe84eb88e59aeaca29d96e005fe55df1fc3 \
+                        size    6725867
+}
+
+description             gRPC is a modern open source high performance Remote Procedure Call (RPC) framework
+long_description \
+    ${description} that can run in any environment. \
+    It can efficiently connect services in and across data centers with pluggable support for load balancing, \
+    tracing, health checking and authentication. \
+    It is also applicable in last mile of distributed computing to connect devices, \
+    mobile applications and browsers to backend services.
+
+
+if {${name} ne ${subport}} {
+    distname                        grpc-${version}
+
+    depends_build                   path:bin/pkg-config:pkgconfig
+}
